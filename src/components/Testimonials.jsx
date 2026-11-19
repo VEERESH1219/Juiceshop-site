@@ -8,19 +8,19 @@ const REVIEWS = [
   {
     name: "Priya R.",
     initial: "P",
-    color: "#e8537b",
+    color: "#c2321a",
     text: "Freshest juice in Tuni, hands down. The avocado shake is unreal and they never skimp on fruit.",
   },
   {
     name: "Karthik M.",
     initial: "K",
-    color: "#25a34f",
+    color: "#2a9148",
     text: "Ordered for a birthday get-together — showed up on time, tasted exactly like the counter. Will book again.",
   },
   {
     name: "Lakshmi D.",
     initial: "L",
-    color: "#ff9a3c",
+    color: "#d79b2e",
     text: "No added colour, you can actually taste the difference. My kids ask for the watermelon juice every evening.",
   },
 ];
@@ -36,10 +36,7 @@ export default function Testimonials() {
         ]}
       />
       <div className="section-inner">
-        <Reveal as="p" className="eyebrow eyebrow-center">
-          Customer Love
-        </Reveal>
-        <Reveal as="h2" className="section-title" delay={0.08}>
+        <Reveal as="h2" className="section-title">
           What Tuni is saying
         </Reveal>
 

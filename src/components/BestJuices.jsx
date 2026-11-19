@@ -21,10 +21,7 @@ export default function BestJuices() {
         ]}
       />
       <div className="section-inner">
-        <Reveal as="p" className="eyebrow eyebrow-center">
-          Customer Favourites
-        </Reveal>
-        <Reveal as="h2" className="section-title" delay={0.08}>
+        <Reveal as="h2" className="section-title">
           Our Best Juices
         </Reveal>
         <Reveal as="p" className="section-sub" delay={0.14}>

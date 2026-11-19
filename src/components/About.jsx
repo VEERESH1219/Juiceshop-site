@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import JuiceGlass from "./JuiceGlass.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
@@ -21,16 +22,18 @@ export default function About() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.div animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
-            <div className="about-badge">
-              <span className="about-badge-num">4+</span>
-              <span className="about-badge-label">Years serving Tuni</span>
-            </div>
+          <JuiceGlass gradient={["#e3f3d9", "#5a7d3a"]} emoji="🥭" size={150} />
+          <motion.div
+            className="about-badge"
+            animate={{ scale: [1, 1.04, 1] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <span className="about-badge-num">4+</span>
+            <span className="about-badge-label">Years serving Tuni</span>
           </motion.div>
         </motion.div>
 
         <Reveal className="about-copy" delay={0.1}>
-          <p className="eyebrow">Our Story</p>
           <h2 className="section-title">Why customers love us</h2>
           <ul className="about-list">
             {[

@@ -3,14 +3,14 @@ import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
 const TILES = [
-  { emoji: "🏪", bg: "#e8f3ea" },
-  { emoji: "🍊", bg: "#fdebd8" },
-  { emoji: "🧃", bg: "#e4f6e9" },
-  { emoji: "🍉", bg: "#fde6e6" },
-  { emoji: "🥗", bg: "#eef7e0" },
-  { emoji: "🍍", bg: "#fdf6d8" },
-  { emoji: "🥭", bg: "#fdecd0" },
-  { emoji: "🎉", bg: "#eae6fb" },
+  { emoji: "🏪", bg: "#e3efe4", tilt: -4 },
+  { emoji: "🍊", bg: "#fbe3ca", tilt: 3 },
+  { emoji: "🧃", bg: "#dcefe0", tilt: 2 },
+  { emoji: "🍉", bg: "#f9d9d2", tilt: -3 },
+  { emoji: "🥗", bg: "#e6efd4", tilt: 4 },
+  { emoji: "🍍", bg: "#f8edc8", tilt: -2 },
+  { emoji: "🥭", bg: "#fbe2c3", tilt: 3 },
+  { emoji: "🎉", bg: "#e9ddf2", tilt: -3 },
 ];
 
 export default function Gallery() {
@@ -35,11 +35,13 @@ export default function Gallery() {
             <Reveal key={i} delay={0.04 * i}>
               <motion.div
                 className="gallery-tile"
-                style={{ background: t.bg }}
-                whileHover={{ scale: 1.06, rotate: i % 2 === 0 ? -2 : 2 }}
+                initial={{ rotate: t.tilt }}
+                whileHover={{ scale: 1.08, rotate: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                {t.emoji}
+                <div className="gallery-photo" style={{ background: t.bg }}>
+                  {t.emoji}
+                </div>
               </motion.div>
             </Reveal>
           ))}

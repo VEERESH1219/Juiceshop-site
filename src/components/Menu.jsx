@@ -4,7 +4,6 @@ import { MENU } from "../data/menu.js";
 import { useCart } from "../context/CartContext.jsx";
 import { waLink } from "../utils/whatsapp.js";
 import Reveal from "./Reveal.jsx";
-import SectionBlobs from "./SectionBlobs.jsx";
 
 const VISIBLE_COUNT = 6;
 
@@ -24,13 +23,6 @@ export default function Menu() {
 
   return (
     <section className="menu" id="menu">
-      <SectionBlobs
-        variant="green"
-        fruits={[
-          { emoji: "🍋", top: "10%", left: "5%" },
-          { emoji: "🍍", top: "75%", right: "5%", size: "1.5rem" },
-        ]}
-      />
       <div className="section-inner">
         <Reveal as="h2" className="section-title">
           Our Menu
