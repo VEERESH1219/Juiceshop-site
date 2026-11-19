@@ -7,7 +7,7 @@ export const SHOP = {
   fullName: "Sri Lakshmi Sahasra Fruits & Juice Point",
   ownerName: "Munjuluri SyamBabu",
   address: "Beside Mahendra Tractor Showroom, G.N.T Road, Kankipati Vari Street, Tuni - 533401, Andhra Pradesh",
-  hours: "Open daily until 11:00 PM",
+  hours: "Open daily, 9:00 AM – 11:00 PM",
   phoneDisplay: "+91 81212 34168",
   phoneTel: "+918121234168",
   mapsQuery: "Sri Lakshmi Sahasra Fruits & Juice Point Tuni",

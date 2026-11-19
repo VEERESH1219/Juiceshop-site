@@ -28,12 +28,12 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-copy">
           <motion.p className="eyebrow" custom={0} initial="hidden" animate="show" variants={fadeUp}>
-            Freshly Squeezed - Open daily until 11:00 PM
+            Open daily, 9 AM – 11 PM
           </motion.p>
           <motion.h1 custom={1} initial="hidden" animate="show" variants={fadeUp}>
-            Squeeze the Day.
+            Cut fresh.
             <br />
-            Taste <span className="accent">Fresh</span>.
+            Pressed to order.
           </motion.h1>
           <motion.p className="hero-sub" custom={2} initial="hidden" animate="show" variants={fadeUp}>
             100% fresh fruit, made on the spot — no added colour, no preservatives. Order
