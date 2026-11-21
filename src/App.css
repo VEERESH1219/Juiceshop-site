@@ -387,8 +387,15 @@ body{
 .about-badge::before{
   content:"";position:absolute;inset:11px;border:1.5px solid var(--pink);border-radius:50%;
 }
-.about-badge-num{display:block;font-family:var(--font-head);font-size:2.6rem;font-weight:700;line-height:1;}
-.about-badge-label{display:block;font-weight:700;font-size:.8rem;max-width:68%;line-height:1.3;margin-top:6px;}
+.about-badge-num{display:block;font-family:var(--font-head);font-size:2.35rem;font-weight:700;line-height:1;}
+/* The label sits below the badge's centre, where the inner ring is much narrower
+   than the badge box. A percentage max-width resolved against that box (68% of
+   120px = 82px) let "serving Tuni" punch through the ring and clip on the edge,
+   so the column is capped in px to the width actually available down there. */
+.about-badge-label{
+  display:block;font-weight:700;font-size:.7rem;
+  max-width:66px;line-height:1.2;margin-top:2px;
+}
 .about-copy .section-title{text-align:left;}
 .about-list{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
 .about-list li{display:flex;align-items:flex-start;gap:10px;font-size:1rem;line-height:1.5;}
