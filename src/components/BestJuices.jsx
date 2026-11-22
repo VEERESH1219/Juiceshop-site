@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { getAllItems, POPULAR_IDS } from "../data/menu.js";
 import { useCart } from "../context/CartContext.jsx";
-import JuiceGlass from "./JuiceGlass.jsx";
+import MenuIcon from "./MenuIcon.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
@@ -40,7 +40,7 @@ export default function BestJuices() {
                   className="popular-img"
                   style={{ background: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]}33)` }}
                 >
-                  <JuiceGlass gradient={item.gradient} emoji={item.emoji} size={92} />
+                  <MenuIcon id={item.id} size={140} />
                 </div>
                 <div className="popular-body">
                   <h4>{item.name}</h4>

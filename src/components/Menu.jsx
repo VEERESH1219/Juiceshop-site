@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MENU } from "../data/menu.js";
+import { MENU, DELIVERY } from "../data/menu.js";
 import { useCart } from "../context/CartContext.jsx";
 import { waLink } from "../utils/whatsapp.js";
 import Reveal from "./Reveal.jsx";
+import MenuIcon from "./MenuIcon.jsx";
 
 const VISIBLE_COUNT = 6;
 
@@ -32,14 +33,23 @@ export default function Menu() {
         </Reveal>
 
         <Reveal className="menu-note" delay={0.1}>
-          <span className="menu-note-icon">🛵</span>
-          <p>
-            Prices above are for walk-in orders at our counter. Ordering ₹1000 or more?{" "}
-            <a href={waLink("Hi! I'd like to place a bulk order (Rs 1000+) — is a discount available?")} target="_blank" rel="noreferrer">
-              Message us on WhatsApp
-            </a>{" "}
-            for a bulk discount. We deliver within a 5&nbsp;km radius in Tuni.
-          </p>
+          <div className="menu-note-row">
+            <span className="menu-note-icon">🛵</span>
+            <p>
+              Prices above are for walk-in orders at our counter. Ordering ₹1000 or more?{" "}
+              <a href={waLink("Hi! I'd like to place a bulk order (Rs 1000+) — is a discount available?")} target="_blank" rel="noreferrer">
+                Message us on WhatsApp
+              </a>{" "}
+              for a bulk discount.
+            </p>
+          </div>
+          <div className="menu-note-row">
+            <span className="menu-note-icon">🚚</span>
+            <p>
+              Free delivery within {DELIVERY.freeRadiusKm}&nbsp;km of Tuni on orders of ₹{DELIVERY.freeMinOrder}+. Below that, or
+              beyond {DELIVERY.freeRadiusKm}&nbsp;km, delivery is available with location-based charges.
+            </p>
+          </div>
         </Reveal>
 
         <div className="menu-tabs-wrap">
@@ -80,7 +90,7 @@ export default function Menu() {
                     className="menu-item-emoji"
                     style={{ background: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]}55)` }}
                   >
-                    {item.emoji}
+                    <MenuIcon id={item.id} size={46} />
                   </div>
                   <div className="menu-item-info">
                     <h4>{item.name}</h4>
