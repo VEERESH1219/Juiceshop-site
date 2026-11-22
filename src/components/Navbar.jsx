@@ -2,23 +2,25 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, ShoppingCart, Menu as MenuIcon, X } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { SHOP } from "../config.js";
 
-const LINKS = [
-  { href: "#menu", label: "Menu" },
-  { href: "#catering", label: "Catering" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+const LINK_KEYS = [
+  { href: "#menu", key: "Menu" },
+  { href: "#catering", key: "Catering" },
+  { href: "#gallery", key: "Gallery" },
+  { href: "#about", key: "About" },
+  { href: "#contact", key: "Contact" },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const { count, openCart } = useCart();
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
+    const sections = LINK_KEYS.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
@@ -48,19 +50,22 @@ export default function Navbar() {
         </a>
 
         <nav className="nav-links">
-          {LINKS.map((l) => (
+          {LINK_KEYS.map((l) => (
             <a key={l.href} href={l.href} className={activeHash === l.href ? "active" : ""}>
-              {l.label}
+              {t(`nav.links.${l.key}`)}
             </a>
           ))}
         </nav>
 
         <div className="nav-actions">
+          <button className="lang-toggle" onClick={toggleLang} aria-label="Switch language">
+            {lang === "en" ? "తె" : "EN"}
+          </button>
           <a href={`tel:${SHOP.phoneTel}`} className="btn btn-ghost btn-sm">
-            <Phone size={16} /> Call
+            <Phone size={16} /> {t("nav.call")}
           </a>
           <motion.button className="btn btn-primary btn-sm" whileTap={{ scale: 0.94 }} onClick={openCart}>
-            <ShoppingCart size={16} /> Cart
+            <ShoppingCart size={16} /> {t("nav.cart")}
             <motion.span className="cart-badge" key={count} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 400, damping: 15 }}>
               {count}
             </motion.span>
@@ -69,7 +74,7 @@ export default function Navbar() {
 
         <button
           className="nav-toggle"
-          aria-label="Menu"
+          aria-label={t("nav.menuAria")}
           onClick={() => setMobileOpen((o) => !o)}
         >
           {mobileOpen ? <X size={22} /> : <MenuIcon size={22} />}
@@ -77,9 +82,9 @@ export default function Navbar() {
       </div>
 
       <nav className={`nav-mobile ${mobileOpen ? "open" : ""}`}>
-        {LINKS.map((l) => (
+        {LINK_KEYS.map((l) => (
           <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)}>
-            {l.label}
+            {t(`nav.links.${l.key}`)}
           </a>
         ))}
       </nav>
