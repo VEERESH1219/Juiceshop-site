@@ -1,4 +1,5 @@
 import { SHOP_PHONE } from "../config.js";
+import { deliveryNote } from "../data/menu.js";
 
 export function waLink(text) {
   const base = `https://wa.me/${SHOP_PHONE}`;
@@ -7,7 +8,7 @@ export function waLink(text) {
 
 export function buildOrderMessage(lines, total, name) {
   const body = lines.map((l) => `${l.qty}x ${l.item.name} - Rs ${l.subtotal}`).join("\n");
-  return `New Order - Website\n${body}\nTotal: Rs ${total}\nName: ${name || "Customer"}`;
+  return `New Order - Website\n${body}\nTotal: Rs ${total}\nName: ${name || "Customer"}\n${deliveryNote(total)}`;
 }
 
 export function buildCateringMessage(fields) {
