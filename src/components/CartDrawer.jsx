@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "../context/CartContext.jsx";
 import { buildOrderMessage, waLink } from "../utils/whatsapp.js";
+import { deliveryNote } from "../data/menu.js";
 
 export default function CartDrawer() {
   const { lines, total, isOpen, closeCart, clearCart } = useCart();
@@ -89,6 +90,7 @@ export default function CartDrawer() {
                   Rs {total}
                 </motion.strong>
               </div>
+              {lines.length > 0 && <p className="cart-delivery-note">{deliveryNote(total)}</p>}
               <motion.button className="btn btn-primary btn-full" whileTap={{ scale: 0.97 }} onClick={handleSend}>
                 Send Order on WhatsApp
               </motion.button>
