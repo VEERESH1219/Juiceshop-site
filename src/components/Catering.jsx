@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { buildCateringMessage, waLink } from "../utils/whatsapp.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { SHOP } from "../config.js";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
@@ -9,6 +10,7 @@ const EMPTY = { name: "", phone: "", eventType: "", date: "", venue: "", guests:
 
 export default function Catering() {
   const [fields, setFields] = useState(EMPTY);
+  const { t } = useLanguage();
 
   function update(key) {
     return (e) => setFields((f) => ({ ...f, [key]: e.target.value }));
@@ -31,12 +33,12 @@ export default function Catering() {
       />
       <div className="section-inner catering-inner">
         <Reveal className="catering-copy">
-          <h2 className="section-title light">Catering &amp; Bulk Booking</h2>
-          <p>Tell us about your event and we'll reply on WhatsApp within 30 minutes with a quote.</p>
+          <h2 className="section-title light">{t("catering.title")}</h2>
+          <p>{t("catering.subtitle")}</p>
           <ul className="catering-points">
-            <li>Juice &amp; shake counters for weddings, birthdays, office events</li>
-            <li>Fresh fruit salad trays for large gatherings</li>
-            <li>Advance required to confirm your date</li>
+            <li>{t("catering.bullet1")}</li>
+            <li>{t("catering.bullet2")}</li>
+            <li>{t("catering.bullet3")}</li>
           </ul>
         </Reveal>
 
@@ -44,14 +46,14 @@ export default function Catering() {
           <motion.form className="catering-form" onSubmit={handleSubmit} whileHover={{ boxShadow: "0 30px 70px rgba(0,0,0,.22)" }}>
             <div className="form-row">
               <label>
-                Your name
-                <input type="text" placeholder="e.g. Ramesh K" required value={fields.name} onChange={update("name")} />
+                {t("catering.nameLabel")}
+                <input type="text" placeholder={t("catering.namePh")} required value={fields.name} onChange={update("name")} />
               </label>
               <label>
-                Phone number
+                {t("catering.phoneLabel")}
                 <input
                   type="tel"
-                  placeholder="98XXXXXXXX"
+                  placeholder={t("catering.phonePh")}
                   required
                   pattern="[0-9+\s]{10,15}"
                   value={fields.phone}
@@ -61,35 +63,35 @@ export default function Catering() {
             </div>
             <div className="form-row">
               <label>
-                Event type
-                <input type="text" placeholder="e.g. Wedding Reception" required value={fields.eventType} onChange={update("eventType")} />
+                {t("catering.eventTypeLabel")}
+                <input type="text" placeholder={t("catering.eventTypePh")} required value={fields.eventType} onChange={update("eventType")} />
               </label>
               <label>
-                Event date
+                {t("catering.eventDateLabel")}
                 <input type="date" required value={fields.date} onChange={update("date")} />
               </label>
             </div>
             <div className="form-row">
               <label>
-                Venue / area
-                <input type="text" placeholder="e.g. Tuni, near RTC complex" required value={fields.venue} onChange={update("venue")} />
+                {t("catering.venueLabel")}
+                <input type="text" placeholder={t("catering.venuePh")} required value={fields.venue} onChange={update("venue")} />
               </label>
               <label>
-                Approx. guests
-                <input type="number" placeholder="e.g. 150" min="1" required value={fields.guests} onChange={update("guests")} />
+                {t("catering.guestsLabel")}
+                <input type="number" placeholder={t("catering.guestsPh")} min="1" required value={fields.guests} onChange={update("guests")} />
               </label>
             </div>
             <label>
-              Items needed
-              <textarea rows="2" placeholder="e.g. Mosambi, Watermelon, Fruit Salad" value={fields.items} onChange={update("items")} />
+              {t("catering.itemsLabel")}
+              <textarea rows="2" placeholder={t("catering.itemsPh")} value={fields.items} onChange={update("items")} />
             </label>
             <motion.button type="submit" className="btn btn-primary btn-full" whileTap={{ scale: 0.97 }}>
-              Send Enquiry on WhatsApp
+              {t("catering.submit")}
             </motion.button>
             <a href={`tel:${SHOP.phoneTel}`} className="btn btn-ghost btn-full">
-              Or call us directly
+              {t("catering.callDirect")}
             </a>
-            <p className="form-note">* Advance required to confirm your date.</p>
+            <p className="form-note">{t("catering.footnote")}</p>
           </motion.form>
         </Reveal>
       </div>

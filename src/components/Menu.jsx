@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MENU, DELIVERY } from "../data/menu.js";
 import { useCart } from "../context/CartContext.jsx";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { waLink } from "../utils/whatsapp.js";
 import Reveal from "./Reveal.jsx";
 import MenuIcon from "./MenuIcon.jsx";
@@ -12,6 +13,7 @@ export default function Menu() {
   const [activeCategory, setActiveCategory] = useState("Juices");
   const [showAll, setShowAll] = useState(false);
   const { cart, changeQty } = useCart();
+  const { lang, t } = useLanguage();
 
   function selectCategory(cat) {
     setActiveCategory(cat);
@@ -26,29 +28,26 @@ export default function Menu() {
     <section className="menu" id="menu">
       <div className="section-inner">
         <Reveal as="h2" className="section-title">
-          Our Menu
+          {t("menu.title")}
         </Reveal>
         <Reveal as="p" className="section-sub" delay={0.06}>
-          Prices match our counter board exactly — no surprises.
+          {t("menu.subtitle")}
         </Reveal>
 
         <Reveal className="menu-note" delay={0.1}>
           <div className="menu-note-row">
             <span className="menu-note-icon">🛵</span>
             <p>
-              Prices above are for walk-in orders at our counter. Ordering ₹1000 or more?{" "}
+              {t("menu.bulkNotePre")}{" "}
               <a href={waLink("Hi! I'd like to place a bulk order (Rs 1000+) — is a discount available?")} target="_blank" rel="noreferrer">
-                Message us on WhatsApp
+                {t("menu.bulkNoteLink")}
               </a>{" "}
-              for a bulk discount.
+              {t("menu.bulkNotePost")}
             </p>
           </div>
           <div className="menu-note-row">
             <span className="menu-note-icon">🚚</span>
-            <p>
-              Free delivery within {DELIVERY.freeRadiusKm}&nbsp;km of Tuni on orders of ₹{DELIVERY.freeMinOrder}+. Below that, or
-              beyond {DELIVERY.freeRadiusKm}&nbsp;km, delivery is available with location-based charges.
-            </p>
+            <p>{t("menu.deliveryNoteFree", { km: DELIVERY.freeRadiusKm, amt: DELIVERY.freeMinOrder })}</p>
           </div>
         </Reveal>
 
@@ -60,7 +59,7 @@ export default function Menu() {
                 className={`menu-tab ${cat === activeCategory ? "active" : ""}`}
                 onClick={() => selectCategory(cat)}
               >
-                {cat}
+                {t(`menu.tabs.${cat}`)}
               </button>
             ))}
           </div>
@@ -93,14 +92,14 @@ export default function Menu() {
                     <MenuIcon id={item.id} size={46} />
                   </div>
                   <div className="menu-item-info">
-                    <h4>{item.name}</h4>
-                    <div className="menu-item-tag">{item.tag}</div>
+                    <h4>{lang === "te" ? item.nameTe : item.name}</h4>
+                    <div className="menu-item-tag">{lang === "te" ? item.tagTe : item.tag}</div>
                     <div className="menu-item-price">Rs {item.price}</div>
                   </div>
                   <div className="qty-control">
                     {qty === 0 ? (
                       <motion.button className="qty-add" whileTap={{ scale: 0.9 }} onClick={() => changeQty(item.id, 1)}>
-                        ADD
+                        {t("menu.add")}
                       </motion.button>
                     ) : (
                       <>
@@ -132,7 +131,7 @@ export default function Menu() {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setShowAll((v) => !v)}
               >
-                {showAll ? "Show less" : `Show ${hiddenCount} more`}
+                {showAll ? t("menu.showLess") : t("menu.showMore", { n: hiddenCount })}
               </motion.button>
             )}
           </motion.div>

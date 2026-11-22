@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { waLink } from "../utils/whatsapp.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { SHOP } from "../config.js";
 import heroFruits from "../assets/hero-fruits.jpg";
 
@@ -14,6 +15,7 @@ const fadeUp = {
 };
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section className="hero" id="home">
       <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: `url(${heroFruits})` }} />
@@ -28,16 +30,15 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-copy">
           <motion.p className="eyebrow" custom={0} initial="hidden" animate="show" variants={fadeUp}>
-            Open daily, 9 AM – 11 PM
+            {t("hero.eyebrow")}
           </motion.p>
           <motion.h1 custom={1} initial="hidden" animate="show" variants={fadeUp}>
-            Cut fresh.
+            {t("hero.title1")}
             <br />
-            Pressed to order.
+            {t("hero.title2")}
           </motion.h1>
           <motion.p className="hero-sub" custom={2} initial="hidden" animate="show" variants={fadeUp}>
-            100% fresh fruit, made on the spot — no added colour, no preservatives. Order
-            ahead on WhatsApp and skip the wait.
+            {t("hero.subtitle")}
           </motion.p>
           <motion.div className="hero-cta" custom={3} initial="hidden" animate="show" variants={fadeUp}>
             <motion.a
@@ -48,7 +49,7 @@ export default function Hero() {
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.96 }}
             >
-              Order on WhatsApp
+              {t("hero.orderWa")}
             </motion.a>
             <motion.a
               href={`tel:${SHOP.phoneTel}`}
@@ -56,12 +57,12 @@ export default function Hero() {
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.96 }}
             >
-              Call Now
+              {t("hero.callNow")}
             </motion.a>
           </motion.div>
           <motion.ul className="hero-trust" custom={4} initial="hidden" animate="show" variants={fadeUp}>
-            <li>100% fresh fruit</li>
-            <li>No preservatives</li>
+            <li>{t("hero.trust1")}</li>
+            <li>{t("hero.trust2")}</li>
             <li>Kankipati Vari Street, Tuni</li>
           </motion.ul>
         </div>
@@ -70,7 +71,7 @@ export default function Hero() {
       <motion.a
         href="#home-scroll-target"
         className="hero-scroll-cue"
-        aria-label="Scroll down"
+        aria-label={t("hero.scrollAria")}
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         onClick={(e) => {

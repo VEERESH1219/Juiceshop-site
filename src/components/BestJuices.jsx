@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { getAllItems, POPULAR_IDS } from "../data/menu.js";
 import { useCart } from "../context/CartContext.jsx";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import MenuIcon from "./MenuIcon.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
 export default function BestJuices() {
   const { changeQty, openCart } = useCart();
+  const { lang, t } = useLanguage();
   const all = getAllItems();
   const items = POPULAR_IDS.map((id) => all.find((i) => i.id === id)).filter(Boolean);
 
@@ -22,10 +24,10 @@ export default function BestJuices() {
       />
       <div className="section-inner">
         <Reveal as="h2" className="section-title">
-          Our Best Juices
+          {t("bestJuices.title")}
         </Reveal>
         <Reveal as="p" className="section-sub" delay={0.14}>
-          Our most-loved flavours, crafted fresh from real fruit, every day.
+          {t("bestJuices.subtitle")}
         </Reveal>
 
         <div className="popular-grid">
@@ -43,7 +45,7 @@ export default function BestJuices() {
                   <MenuIcon id={item.id} size={140} />
                 </div>
                 <div className="popular-body">
-                  <h4>{item.name}</h4>
+                  <h4>{lang === "te" ? item.nameTe : item.name}</h4>
                   <div className="popular-price">Rs {item.price}</div>
                   <motion.button
                     className="popular-add"
@@ -53,7 +55,7 @@ export default function BestJuices() {
                       openCart();
                     }}
                   >
-                    + Add
+                    {t("bestJuices.add")}
                   </motion.button>
                 </div>
               </motion.div>

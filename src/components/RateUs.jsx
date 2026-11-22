@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { SHOP } from "../config.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 
 export default function RateUs() {
+  const { t } = useLanguage();
   return (
     <Reveal className="rate-us" delay={0.08}>
       <div className="rate-us-stars">
@@ -19,8 +21,8 @@ export default function RateUs() {
           </motion.span>
         ))}
       </div>
-      <h3>Enjoyed your juice?</h3>
-      <p>A quick Google review helps other folks in Tuni find us — takes 30 seconds.</p>
+      <h3>{t("rateUs.title")}</h3>
+      <p>{t("rateUs.body")}</p>
       <motion.a
         href={`https://search.google.com/local/writereview?q=${encodeURIComponent(SHOP.mapsQuery)}`}
         target="_blank"
@@ -29,7 +31,7 @@ export default function RateUs() {
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.96 }}
       >
-        Rate us on Google
+        {t("rateUs.cta")}
       </motion.a>
     </Reveal>
   );

@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { OFFERS } from "../data/menu.js";
 import { waLink } from "../utils/whatsapp.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
 export default function Offers() {
+  const { lang } = useLanguage();
   return (
     <section className="offers">
       <SectionBlobs
@@ -26,9 +28,9 @@ export default function Offers() {
               transition={{ duration: 0.55, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6, boxShadow: "0 22px 44px rgba(0,0,0,.22)" }}
             >
-              {o.badge && <span className="offer-badge">{o.badge}</span>}
-              <h3>{o.title}</h3>
-              <p>{o.body}</p>
+              {o.badge && <span className="offer-badge">{lang === "te" ? o.badgeTe : o.badge}</span>}
+              <h3>{lang === "te" ? o.titleTe : o.title}</h3>
+              <p>{lang === "te" ? o.bodyTe : o.body}</p>
               <motion.a
                 href={o.href === "#whatsapp" ? waLink("Hi! I have a question about a group order.") : o.href}
                 target={o.href === "#whatsapp" ? "_blank" : undefined}
@@ -36,7 +38,7 @@ export default function Offers() {
                 className="btn btn-offer"
                 whileTap={{ scale: 0.94 }}
               >
-                {o.cta}
+                {lang === "te" ? o.ctaTe : o.cta}
               </motion.a>
             </motion.div>
           ))}

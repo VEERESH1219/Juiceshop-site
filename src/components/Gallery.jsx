@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
@@ -14,6 +15,7 @@ const TILES = [
 ];
 
 export default function Gallery() {
+  const { t } = useLanguage();
   return (
     <section className="gallery" id="gallery">
       <SectionBlobs
@@ -25,10 +27,10 @@ export default function Gallery() {
       />
       <div className="section-inner">
         <Reveal as="h2" className="section-title">
-          A Glimpse of Our Stall
+          {t("gallery.title")}
         </Reveal>
         <Reveal as="p" className="section-sub" delay={0.06}>
-          Placeholder tiles — swap these for your own shop photos.
+          {t("gallery.subtitle")}
         </Reveal>
         <div className="gallery-grid">
           {TILES.map((t, i) => (

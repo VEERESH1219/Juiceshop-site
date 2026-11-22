@@ -3,14 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "../context/CartContext.jsx";
 import { buildOrderMessage, waLink } from "../utils/whatsapp.js";
 import { deliveryNote } from "../data/menu.js";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 
 export default function CartDrawer() {
   const { lines, total, isOpen, closeCart, clearCart } = useCart();
   const [name, setName] = useState("");
+  const { lang, t } = useLanguage();
 
   function handleSend() {
     if (lines.length === 0) {
-      alert("Please add at least one item to your order.");
+      alert(t("cart.alertEmpty"));
       return;
     }
     const msg = buildOrderMessage(lines, total, name.trim());
@@ -37,7 +39,7 @@ export default function CartDrawer() {
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
           >
             <div className="cart-panel-head">
-              <h3>Your Order</h3>
+              <h3>{t("cart.title")}</h3>
               <button className="cart-close" onClick={closeCart}>
                 &times;
               </button>
@@ -46,9 +48,9 @@ export default function CartDrawer() {
             <div className="cart-panel-body">
               {lines.length === 0 ? (
                 <p className="cart-empty">
-                  Your cart is empty.
+                  {t("cart.emptyLine1")}
                   <br />
-                  Add something fresh from the menu!
+                  {t("cart.emptyLine2")}
                 </p>
               ) : (
                 <AnimatePresence initial={false}>
@@ -62,7 +64,7 @@ export default function CartDrawer() {
                       transition={{ duration: 0.2 }}
                     >
                       <div>
-                        <div className="cart-row-name">{l.item.name}</div>
+                        <div className="cart-row-name">{lang === "te" ? l.item.nameTe : l.item.name}</div>
                         <div className="cart-row-sub">
                           {l.qty} × Rs {l.item.price}
                         </div>
@@ -76,27 +78,27 @@ export default function CartDrawer() {
 
             <div className="cart-panel-foot">
               <label className="cart-name-label">
-                Your name
+                {t("cart.nameLabel")}
                 <input
                   type="text"
-                  placeholder="e.g. Ramesh"
+                  placeholder={t("cart.namePh")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
               </label>
               <div className="cart-panel-total">
-                <span>Total</span>
+                <span>{t("cart.total")}</span>
                 <motion.strong key={total} initial={{ scale: 1.2 }} animate={{ scale: 1 }}>
                   Rs {total}
                 </motion.strong>
               </div>
-              {lines.length > 0 && <p className="cart-delivery-note">{deliveryNote(total)}</p>}
+              {lines.length > 0 && <p className="cart-delivery-note">{deliveryNote(total, lang)}</p>}
               <motion.button className="btn btn-primary btn-full" whileTap={{ scale: 0.97 }} onClick={handleSend}>
-                Send Order on WhatsApp
+                {t("cart.send")}
               </motion.button>
               {lines.length > 0 && (
                 <button className="cart-clear" onClick={clearCart}>
-                  Clear cart
+                  {t("cart.clear")}
                 </button>
               )}
             </div>

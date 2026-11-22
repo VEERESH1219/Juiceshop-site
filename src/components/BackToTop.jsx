@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     function onScroll() {
@@ -18,7 +20,7 @@ export default function BackToTop() {
       {visible && (
         <motion.button
           className="back-to-top"
-          aria-label="Back to top"
+          aria-label={t("backToTopAria")}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           initial={{ opacity: 0, scale: 0.6, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

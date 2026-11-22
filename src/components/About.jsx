@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import JuiceGlass from "./JuiceGlass.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section className="about" id="about">
       <SectionBlobs
@@ -29,19 +31,14 @@ export default function About() {
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
           >
             <span className="about-badge-num">4+</span>
-            <span className="about-badge-label">Years serving Tuni</span>
+            <span className="about-badge-label">{t("about.badge")}</span>
           </motion.div>
         </motion.div>
 
         <Reveal className="about-copy" delay={0.1}>
-          <h2 className="section-title">Why customers love us</h2>
+          <h2 className="section-title">{t("about.title")}</h2>
           <ul className="about-list">
-            {[
-              "100% fresh fruit, squeezed and made on the spot",
-              "No added colours or preservatives, ever",
-              "4+ years trusted on G.N.T Road, Tuni",
-              "Catering for weddings, birthdays & office events",
-            ].map((text, i) => (
+            {t("about.points").map((text, i) => (
               <motion.li
                 key={text}
                 initial={{ opacity: 0, x: -16 }}
