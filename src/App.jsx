@@ -1,5 +1,6 @@
 import "./App.css";
 import { CartProvider } from "./context/CartContext.jsx";
+import { LanguageProvider } from "./i18n/LanguageContext.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -20,30 +21,32 @@ import BackToTop from "./components/BackToTop.jsx";
 
 export default function App() {
   return (
-    <CartProvider>
-      <ScrollProgress />
-      <Navbar />
-      <div className="snap-container">
-        <div className="snap-page">
-          <Hero />
+    <LanguageProvider>
+      <CartProvider>
+        <ScrollProgress />
+        <Navbar />
+        <div className="snap-container">
+          <div className="snap-page">
+            <Hero />
+          </div>
+          <div className="snap-page snap-page-group">
+            <BestJuices />
+            <Offers />
+          </div>
         </div>
-        <div className="snap-page snap-page-group">
-          <BestJuices />
-          <Offers />
-        </div>
-      </div>
-      <Menu />
-      <Catering />
-      <Gallery />
-      <About />
-      <Testimonials />
-      <RateUs />
-      <Contact />
-      <Footer />
-      <CartBar />
-      <CartDrawer />
-      <WhatsAppFab />
-      <BackToTop />
-    </CartProvider>
+        <Menu />
+        <Catering />
+        <Gallery />
+        <About />
+        <Testimonials />
+        <RateUs />
+        <Contact />
+        <Footer />
+        <CartBar />
+        <CartDrawer />
+        <WhatsAppFab />
+        <BackToTop />
+      </CartProvider>
+    </LanguageProvider>
   );
 }
