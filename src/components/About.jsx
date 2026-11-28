@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
-import JuiceGlass from "./JuiceGlass.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionBlobs from "./SectionBlobs.jsx";
+import storefront from "../assets/storefront.png";
 
 export default function About() {
   const { t } = useLanguage();
@@ -24,7 +24,7 @@ export default function About() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <JuiceGlass gradient={["#e3f3d9", "#5a7d3a"]} emoji="🥭" size={150} />
+          <img src={storefront} alt="" className="about-photo" />
           <motion.div
             className="about-badge"
             animate={{ scale: [1, 1.04, 1] }}

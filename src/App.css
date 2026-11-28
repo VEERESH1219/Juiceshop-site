@@ -384,8 +384,9 @@ body{
   border:1.5px solid var(--ink);
   display:flex;align-items:center;justify-content:center;
   box-shadow:var(--shadow-sm);
-  padding:24px;
+  overflow:hidden;
 }
+.about-photo{width:100%;height:100%;object-fit:cover;}
 .about-badge{
   position:absolute;right:-18px;bottom:-18px;width:120px;height:120px;border-radius:50%;
   background:var(--card);border:3px dashed var(--pink);color:var(--pink);
